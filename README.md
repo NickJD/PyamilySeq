@@ -257,6 +257,17 @@ percentage of occupied genomes to be multi-copy. The complete
 `gene_family_assignments.tsv` is always retained so filtering never erases the
 input-to-family audit trail.
 
+| Output | Multi-copy families included? (0% tolerance) | Behaviour |
+|---|---|---|
+| `gene_presence_absence.csv` | No | Contains only families passing the single-copy filter. |
+| `family_summary.tsv` | No | Summarises only retained families. |
+| `gene_group_table.tsv` | No | Uses retained families. |
+| `core_group_table.tsv` | No | Uses retained families. |
+| `pan_genome_reference.fa` | No | Contains representatives of retained families. |
+| `Gene_Groups_Output/` FASTAs | No | Contains sequences belonging to retained families. |
+| `core_gene_alignment.aln` | No | Additionally requires exactly one sequence from every genome. |
+| `gene_family_assignments.tsv` | **Yes** | Retains assignments for every family, including those excluded by the filter. |
+
 ## Visual Outputs
 
 Add `--visualize` to write `Visualisations/` with:
